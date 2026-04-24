@@ -16,6 +16,7 @@
       --lose:#dc2626;
       --draw:#d97706;
       --accent:#2563eb;
+      --panel:#f8fafc;
     }
 
     *{ box-sizing:border-box; }
@@ -77,7 +78,7 @@
       border-radius:20px;
       padding:20px;
       text-align:center;
-      background:#f8fafc;
+      background:var(--panel);
       min-height:170px;
       display:flex;
       flex-direction:column;
@@ -91,8 +92,10 @@
     }
 
     .hand-emoji{
-      font-size:60px;
-      line-height:1;
+      height:98px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
       margin-bottom:10px;
     }
 
@@ -154,6 +157,10 @@
       background:var(--accent);
       color:#fff;
       box-shadow:0 8px 20px rgba(37,99,235,0.25);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
     }
 
     .choice-btn:hover, .reset-btn:hover{ transform:translateY(-2px); }
@@ -173,7 +180,7 @@
     }
 
     .score-card{
-      background:#f8fafc;
+      background:var(--panel);
       border:1px solid var(--line);
       border-radius:18px;
       padding:14px;
@@ -191,6 +198,44 @@
       font-weight:800;
     }
 
+    .hand-icon,
+    .btn-icon{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      line-height:0;
+    }
+
+    .hand-icon img{
+      width:96px;
+      height:96px;
+      object-fit:contain;
+      display:block;
+    }
+
+    .btn-icon img{
+      width:34px;
+      height:34px;
+      object-fit:contain;
+      display:block;
+      filter:drop-shadow(0 1px 0 rgba(0,0,0,0.08));
+    }
+
+    .question-icon{
+      width:72px;
+      height:72px;
+      border-radius:50%;
+      background:#dbeafe;
+      border:3px solid #93c5fd;
+      color:#2563eb;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:40px;
+      font-weight:900;
+      line-height:1;
+    }
+
     footer{
       text-align:center;
       padding:16px;
@@ -200,14 +245,118 @@
     }
 
     @media (max-width: 640px){
-      .card{ padding:20px; border-radius:20px; }
-      .battle-area{ grid-template-columns:1fr; }
-      .vs{ font-size:20px; }
-      .buttons{ grid-template-columns:1fr; }
-      .score-area{ grid-template-columns:repeat(2,1fr); }
+      .main{ padding:12px; align-items:flex-start; }
+      .card{ padding:16px; border-radius:20px; }
+
+      .title{ margin-bottom:6px; }
+      .lead{ margin-bottom:16px; font-size:14px; line-height:1.6; }
+
+      .battle-area{
+        grid-template-columns:minmax(0, 1fr) 28px minmax(0, 1fr);
+        gap:6px;
+        margin-bottom:14px;
+      }
+
+      .hand-panel{
+        min-height:118px;
+        padding:10px 6px;
+        border-radius:16px;
+      }
+
+      .hand-label{
+        font-size:12px;
+        margin-bottom:5px;
+        white-space:nowrap;
+      }
+
+      .hand-emoji{
+        height:54px;
+        margin-bottom:5px;
+      }
+
+      .hand-icon img{
+        width:54px;
+        height:54px;
+      }
+
+      .question-icon{
+        width:48px;
+        height:48px;
+        font-size:28px;
+        border-width:2px;
+      }
+
+      .hand-name{
+        font-size:16px;
+        line-height:1.2;
+      }
+
+      .vs{
+        font-size:16px;
+      }
+
+      .result-box{
+        padding:14px 10px;
+        border-radius:16px;
+        margin-bottom:14px;
+      }
+
+      .result-title{
+        font-size:24px;
+      }
+
+      .result-message{
+        font-size:14px;
+        line-height:1.6;
+      }
+
+      .buttons{
+        grid-template-columns:repeat(3,1fr);
+        gap:8px;
+        margin-bottom:12px;
+      }
+
+      .choice-btn{
+        padding:10px 6px;
+        border-radius:14px;
+        font-size:14px;
+        flex-direction:column;
+        gap:4px;
+        min-height:66px;
+      }
+
+      .btn-icon img{
+        width:24px;
+        height:24px;
+      }
+
+      .reset-btn{
+        padding:13px 10px;
+        border-radius:14px;
+        font-size:15px;
+      }
+
+      .score-area{
+        grid-template-columns:repeat(2,1fr);
+        gap:8px;
+        margin-top:14px;
+      }
+
+      .score-card{
+        padding:10px 8px;
+        border-radius:14px;
+      }
+
       .score-card:last-child{ grid-column:1 / -1; }
-      .hand-emoji{ font-size:52px; }
-      .hand-name{ font-size:22px; }
+
+      .score-label{
+        font-size:12px;
+        margin-bottom:4px;
+      }
+
+      .score-value{
+        font-size:22px;
+      }
     }
   </style>
 </head>
@@ -225,7 +374,7 @@
         <div class="battle-area">
           <div class="hand-panel">
             <div class="hand-label">あなた</div>
-            <div id="playerEmoji" class="hand-emoji">❔</div>
+            <div id="playerEmoji" class="hand-emoji"></div>
             <div id="playerHand" class="hand-name">選択待ち</div>
           </div>
 
@@ -233,7 +382,7 @@
 
           <div class="hand-panel">
             <div class="hand-label">コンピューター</div>
-            <div id="cpuEmoji" class="hand-emoji">❔</div>
+            <div id="cpuEmoji" class="hand-emoji"></div>
             <div id="cpuHand" class="hand-name">待機中</div>
           </div>
         </div>
@@ -244,9 +393,9 @@
         </div>
 
         <div class="buttons">
-          <button class="choice-btn" onclick="play('グー')">✊ グー</button>
-          <button class="choice-btn" onclick="play('チョキ')">✌️ チョキ</button>
-          <button class="choice-btn" onclick="play('パー')">✋ パー</button>
+          <button class="choice-btn" onclick="play('グー')"><span class="btn-icon" aria-hidden="true" id="btnRock"></span><span>グー</span></button>
+          <button class="choice-btn" onclick="play('チョキ')"><span class="btn-icon" aria-hidden="true" id="btnScissors"></span><span>チョキ</span></button>
+          <button class="choice-btn" onclick="play('パー')"><span class="btn-icon" aria-hidden="true" id="btnPaper"></span><span>パー</span></button>
         </div>
 
         <button class="reset-btn" onclick="resetGame()">成績をリセット</button>
@@ -284,12 +433,18 @@
   <script>
     const HANDS = ['グー', 'チョキ', 'パー'];
 
-    const EMOJI = {
-      'グー': '✊',
-      'チョキ': '✌️',
-      'パー': '✋',
-      '選択待ち': '❔',
-      '待機中': '❔'
+    const IMAGE_URLS = {
+      'グー': 'https://i.imgur.com/qd81yJW.png',
+      'チョキ': 'https://i.imgur.com/iPZhtr4.png',
+      'パー': 'https://i.imgur.com/2EzIx1O.png'
+    };
+
+    const IMG = {
+      'グー': makeHandImage('グー', IMAGE_URLS['グー']),
+      'チョキ': makeHandImage('チョキ', IMAGE_URLS['チョキ']),
+      'パー': makeHandImage('パー', IMAGE_URLS['パー']),
+      '選択待ち': makeQuestionIcon(),
+      '待機中': makeQuestionIcon()
     };
 
     let score = {
@@ -299,6 +454,14 @@
       streak: 0,
       total: 0
     };
+
+    function makeHandImage(label, src) {
+      return `<span class="hand-icon" aria-hidden="true"><img src="${src}" alt="${label}" loading="eager"></span>`;
+    }
+
+    function makeQuestionIcon() {
+      return `<span class="hand-icon" aria-hidden="true"><span class="question-icon">?</span></span>`;
+    }
 
     function getCpuHand() {
       const index = Math.floor(Math.random() * HANDS.length);
@@ -315,14 +478,18 @@
       return 'lose';
     }
 
+    function setHandVisual(targetId, hand) {
+      document.getElementById(targetId).innerHTML = IMG[hand];
+    }
+
     function play(playerHand) {
       const cpuHand = getCpuHand();
       const result = judge(playerHand, cpuHand);
 
       document.getElementById('playerHand').textContent = playerHand;
       document.getElementById('cpuHand').textContent = cpuHand;
-      document.getElementById('playerEmoji').textContent = EMOJI[playerHand];
-      document.getElementById('cpuEmoji').textContent = EMOJI[cpuHand];
+      setHandVisual('playerEmoji', playerHand);
+      setHandVisual('cpuEmoji', cpuHand);
 
       score.total += 1;
 
@@ -367,8 +534,8 @@
 
       document.getElementById('playerHand').textContent = '選択待ち';
       document.getElementById('cpuHand').textContent = '待機中';
-      document.getElementById('playerEmoji').textContent = '❔';
-      document.getElementById('cpuEmoji').textContent = '❔';
+      setHandVisual('playerEmoji', '選択待ち');
+      setHandVisual('cpuEmoji', '待機中');
 
       const resultBox = document.getElementById('resultBox');
       resultBox.className = 'result-box';
@@ -378,7 +545,14 @@
       renderScore();
     }
 
-    renderScore();
+    function initButtonIcons() {
+      document.getElementById('btnRock').innerHTML = `<img src="${IMAGE_URLS['グー']}" alt="" loading="eager">`;
+      document.getElementById('btnScissors').innerHTML = `<img src="${IMAGE_URLS['チョキ']}" alt="" loading="eager">`;
+      document.getElementById('btnPaper').innerHTML = `<img src="${IMAGE_URLS['パー']}" alt="" loading="eager">`;
+    }
+
+    initButtonIcons();
+    resetGame();
   </script>
 </body>
 </html>
