@@ -213,13 +213,7 @@
       display:block;
     }
 
-    .btn-icon img{
-      width:34px;
-      height:34px;
-      object-fit:contain;
-      display:block;
-      filter:drop-shadow(0 1px 0 rgba(0,0,0,0.08));
-    }
+    
 
     .question-icon{
       width:72px;
@@ -325,10 +319,7 @@
         min-height:66px;
       }
 
-      .btn-icon img{
-        width:24px;
-        height:24px;
-      }
+      
 
       .reset-btn{
         padding:13px 10px;
@@ -393,9 +384,9 @@
         </div>
 
         <div class="buttons">
-          <button class="choice-btn" onclick="play('グー')"><span class="btn-icon" aria-hidden="true" id="btnRock"></span><span>グー</span></button>
-          <button class="choice-btn" onclick="play('チョキ')"><span class="btn-icon" aria-hidden="true" id="btnScissors"></span><span>チョキ</span></button>
-          <button class="choice-btn" onclick="play('パー')"><span class="btn-icon" aria-hidden="true" id="btnPaper"></span><span>パー</span></button>
+          <button class="choice-btn" onclick="play('グー')"><span>グー</span></button>
+          <button class="choice-btn" onclick="play('チョキ')"><span>チョキ</span></button>
+          <button class="choice-btn" onclick="play('パー')"><span>パー</span></button>
         </div>
 
         <button class="reset-btn" onclick="resetGame()">成績をリセット</button>
@@ -545,14 +536,8 @@
       renderScore();
     }
 
-    function initButtonIcons() {
-      document.getElementById('btnRock').innerHTML = `<img src="${IMAGE_URLS['グー']}" alt="" loading="eager">`;
-      document.getElementById('btnScissors').innerHTML = `<img src="${IMAGE_URLS['チョキ']}" alt="" loading="eager">`;
-      document.getElementById('btnPaper').innerHTML = `<img src="${IMAGE_URLS['パー']}" alt="" loading="eager">`;
-    }
-
-    initButtonIcons();
-    resetGame();
+    
+        resetGame();
   </script>
 </body>
 </html>
